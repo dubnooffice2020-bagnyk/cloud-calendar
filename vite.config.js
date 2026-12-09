@@ -1,0 +1,16 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [vue()],
+  test: {
+    
+    globals: true, 
+    environment: 'jsdom', 
+    include: ['src/**/*.test.{js,ts}'], // Шлях до тестових файлів
+    coverage: {
+      reporter: ['text', 'json', 'html'], 
+    },
+  },
+})
